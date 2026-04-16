@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+<form id="myForm">
+  <label>Name:</label>
+  <input type="text" id="name"><br><br>
+
+  <label>Email:</label>
+  <input type="text" id="email"><br><br>
+
+  <label>Password:</label>
+  <input type="password" id="password"><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+
+<p id="error" style="color:red;"></p>
+
+   <script>
+
+document.getElementById("myForm").addEventListener("submit", function(event) {
+  event.preventDefault(); // stop form from submitting
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+  let error = document.getElementById("error");
+
+  if (name === "") {
+    error.innerText = "Name cannot be empty!";
+    return;
+  }
+
+  // simple email check
+  let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if (!email.match(emailPattern)) {
+    error.innerText = "Enter a valid email!";
+    return;
+  }
+
+  if (password.length < 6) {
+    error.innerText = "Password must be at least 6 characters!";
+    return;
+  }
+
+  error.style.color = "green";
+  error.innerText = "Form submitted successfully!";
+});
+</script>
+
+   
+</body>
+</html>
